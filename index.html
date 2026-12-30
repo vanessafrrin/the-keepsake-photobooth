@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#E6E2D6">
+    <meta name="description" content="The Keepsake Photobooth — a little moment, yours to keep.">
+    <title>The Keepsake Photobooth</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="templates.js" defer></script>
+    <script src="frame-editor.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main id="app" class="page">
+      <!-- Landing page and interactive booth illustration. -->
+      <section id="home" class="screen home" aria-labelledby="home-title">
+        <div class="hero-art">
+          <svg
+            class="booth"
+            viewBox="0 0 936 1086"
+            role="img"
+            aria-label="Vintage burgundy photobooth with an ivory curtain. Hover over the curtain to make it sway."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <clipPath id="curtain-cutout">
+                <path d="M397 287 Q417 281 435 287 Q452 281 474 287 Q499 280 515 288 Q534 280 556 285 Q579 281 596 287 Q617 283 633 288 L658 286 C646 362 639 430 630 486 C622 545 613 606 616 666 Q605 682 588 675 Q568 690 551 678 Q532 688 513 680 Q493 693 474 683 Q456 695 438 685 Q419 692 407 685 Q397 690 390 682 C395 630 393 580 390 534 C386 480 391 434 394 389 C396 354 397 315 397 287Z" />
+              </clipPath>
+              <filter id="booth-shadow" x="-20%" y="-100%" width="140%" height="300%">
+                <feGaussianBlur stdDeviation="7" />
+              </filter>
+            </defs>
+
+            <ellipse
+              cx="454"
+              cy="1028"
+              rx="407"
+              ry="13"
+              fill="#2C1917"
+              opacity=".17"
+              filter="url(#booth-shadow)"
+            />
+            <image href="assets/booth-empty.png" width="936" height="1086" />
+
+            <rect
+              class="booth-hotspot sign-hotspot"
+              tabindex="0"
+              aria-label="Light up the photobooth sign"
+              x="79"
+              y="71"
+              width="674"
+              height="115"
+            />
+            <rect class="sign-glow" x="80" y="72" width="671" height="112" rx="2" />
+
+            <rect
+              class="booth-hotspot switch-hotspot"
+              tabindex="0"
+              aria-label="Turn on the booth switch and print the love letters photo strip"
+              x="210"
+              y="600"
+              width="30"
+              height="37"
+            />
+            <circle class="switch-light" cx="224" cy="619" r="5" />
+            <image
+              class="printer-printout"
+              href="assets/love-letters.png"
+              x="193"
+              y="718"
+              width="64"
+              height="192"
+              preserveAspectRatio="none"
+              pointer-events="none"
+            />
+
+            <path
+              class="curtain-hotspot"
+              tabindex="0"
+              aria-label="Sway curtain"
+              d="M397 284H658L616 683H390Z"
+              fill="transparent"
+            />
+            <g class="curtain-underlay" clip-path="url(#curtain-cutout)" pointer-events="none">
+              <rect x="375" y="275" width="290" height="425" fill="#271b19" />
+            </g>
+            <g class="curtain-cloth" pointer-events="none">
+              <image
+                href="assets/booth-empty.png"
+                width="936"
+                height="1086"
+                clip-path="url(#curtain-cutout)"
+              />
+            </g>
+          </svg>
+          <span class="sparkle sparkle-a" aria-hidden="true"></span>
+          <span class="sparkle sparkle-b" aria-hidden="true"></span>
+          <span class="sparkle sparkle-c" aria-hidden="true"></span>
+          <span class="sparkle sparkle-d" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero-copy">
+          <h1 id="home-title"><em>The Keepsake</em><span>Photobooth</span></h1>
+          <p class="tagline">For all the days worth remembering.</p>
+          <div class="hero-actions">
+            <button class="button primary" id="start-camera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M3 8h4l2-3h6l2 3h4v12H3z" />
+                <circle cx="12" cy="14" r="3.5" />
+              </svg>
+              <span>Take a photo</span>
+            </button>
+            <button class="button secondary" id="start-upload">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="1" />
+                <circle cx="8" cy="8" r="2" />
+                <path d="m3 18 7-7 4 4 3-3 4 4" />
+              </svg>
+              <span>Choose pictures</span>
+            </button>
+          </div>
+          <nav class="hero-social-links" aria-label="Social links">
+            <a href="https://www.instagram.com/vlfarch?gwpx=bHFkaGpxMTVucjVs&amp;utm_source=qr">@vlfarch</a>
+            <a href="https://github.com/vanessafrrin">vanessafrrin</a>
+          </nav>
+          <hr>
+        </div>
+      </section>
+
+      <!-- Select the photostrip layout. -->
+      <section id="select" class="screen work-screen" hidden aria-labelledby="select-title">
+        <div class="screen-nav">
+          <button class="text-button" data-home>← Home</button>
+          <span>The Keepsake Photobooth</span>
+        </div>
+        <header class="work-heading">
+          <h2 id="select-title">Choose your frame.</h2>
+          <p>Pick a little keepsake for your favourite moments.</p>
+        </header>
+        <div id="template-grid" class="template-grid" aria-label="Photostrip templates"></div>
+      </section>
+
+      <!-- Capture or upload photos and arrange them in the selected frame. -->
+      <section id="collect" class="screen work-screen" hidden aria-labelledby="collect-title">
+        <div class="screen-nav">
+          <button class="text-button" id="back-to-frames">← Frames</button>
+          <span>The Keepsake Photobooth</span>
+        </div>
+        <header class="work-heading">
+          <h2 id="collect-title">Your little moments.</h2>
+          <p id="collect-description"></p>
+        </header>
+
+        <div class="collect-layout">
+          <div id="camera-area" class="camera-area" hidden>
+            <div class="viewfinder">
+              <video id="video" autoplay muted playsinline></video>
+              <span id="camera-placeholder">Your camera preview</span>
+              <div id="countdown" class="countdown" aria-live="polite" hidden></div>
+            </div>
+            <p class="small-note" id="camera-status" role="status">Enable your camera to begin.</p>
+            <div class="toolbar">
+              <button class="button primary" id="enable-camera">Enable camera</button>
+              <button class="button secondary" id="take-photo" disabled>Take photo · 3s</button>
+            </div>
+            <button class="text-button" id="switch-upload">Upload pictures instead</button>
+          </div>
+
+          <div id="upload-area" class="upload-area" hidden>
+            <label class="dropzone" for="photo-input" id="dropzone">
+              <span class="upload-icon" aria-hidden="true">＋</span>
+              <strong>Choose your pictures</strong>
+              <span>Click to browse or drop photos here.</span>
+              <span class="small-note">JPG, PNG, WebP — in the order you want them.</span>
+            </label>
+            <input id="photo-input" type="file" accept="image/*" multiple hidden>
+            <button class="text-button" id="switch-camera">Use camera instead</button>
+          </div>
+
+          <aside class="session-panel">
+            <div class="session-title">
+              <h3 id="selected-name"></h3>
+              <span id="photo-count" role="status"></span>
+            </div>
+            <div id="photo-list" class="photo-list"></div>
+            <fieldset class="filter-field">
+              <legend>Photo filter</legend>
+              <div class="filter-options" data-filter-options></div>
+            </fieldset>
+            <p id="collect-message" class="small-note" role="status"></p>
+            <button id="make-strip" class="button primary full" disabled>Preview photostrip</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Edit and download the finished photostrip. -->
+      <section id="result" class="screen work-screen" hidden aria-labelledby="result-title">
+        <div class="screen-nav">
+          <button class="text-button" id="back-to-photos">← Photos</button>
+          <span>The Keepsake Photobooth</span>
+        </div>
+        <header class="work-heading">
+          <h2 id="result-title">A moment to keep.</h2>
+          <p>Your own little piece of the past.</p>
+        </header>
+        <div class="result-layout">
+          <div class="result-display">
+            <canvas id="strip-canvas" aria-label="Your finished photostrip"></canvas>
+          </div>
+          <aside class="result-options">
+            <h3 id="result-template-name"></h3>
+            <div class="editor-section">
+              <label class="field-label" for="header-input">Frame header</label>
+              <div class="header-row">
+                <input
+                  type="text"
+                  id="header-input"
+                  maxlength="44"
+                  autocomplete="off"
+                  placeholder="Your own little message"
+                >
+                <button class="text-button reset-header" id="reset-header" type="button">Reset</button>
+              </div>
+              <p class="small-note field-hint">Leave it empty for a minimal frame.</p>
+            </div>
+            <fieldset class="filter-field editor-section">
+              <legend>Photo filter</legend>
+              <div class="filter-options" data-filter-options></div>
+            </fieldset>
+            <div class="editor-section">
+              <p class="field-label">Change frame</p>
+              <div id="alternate-frames" class="alternate-frames"></div>
+            </div>
+            <button class="button primary full" id="download-strip">Download PNG</button>
+            <button class="button secondary full" data-home>Start again</button>
+            <p class="small-note">Your photographs stay on your device.</p>
+            <p id="result-message" role="status" class="small-note"></p>
+          </aside>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="small-note">Please enable JavaScript to use the photobooth.</p>
+      </noscript>
+    </main>
+  </body>
+</html>
